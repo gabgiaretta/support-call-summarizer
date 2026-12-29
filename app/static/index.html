@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ferramenta de Ligações</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="marca">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2" /></svg></span>
+      <div>
+        <h1>Ferramenta de Ligações</h1>
+        <p>Renomeia, transcreve e resume sozinha, em ordem.</p>
+      </div>
+    </div>
+    <span id="servidor" class="pill pill-wait">verificando…</span>
+  </header>
+
+  <main>
+   <aside class="lateral">
+    <!-- entrada -->
+    <section class="entrada">
+      <label id="drop" class="drop">
+        <input id="arquivos" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.opus" multiple hidden>
+        <span class="drop-icone" aria-hidden="true">⇪</span>
+        <span><strong>Arraste os áudios aqui</strong> ou clique para escolher</span>
+        <small>Termine o nome com o nº do ticket (6 dígitos) para vincular: <code>…_123456.mp3</code></small>
+      </label>
+      <form id="form-pasta" class="pasta">
+        <span>ou de uma pasta do PC</span>
+        <input id="caminho" type="text" placeholder="C:\Users\...\Nova pasta">
+        <button type="submit" class="secundario">Importar</button>
+      </form>
+      <div id="progresso" class="barra" hidden><div></div><span></span></div>
+      <div id="aviso" class="aviso" hidden></div>
+    </section>
+
+    <!-- andamento -->
+    <section id="andamento" class="andamento">
+      <div id="anel" class="anel">
+        <svg viewBox="0 0 44 44"><defs><linearGradient id="grad-anel" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+          <circle class="trilho" cx="22" cy="22" r="18"/>
+          <circle id="anel-arco" class="arco" cx="22" cy="22" r="18"/></svg>
+        <span id="anel-pct">—</span>
+      </div>
+      <div class="and-info">
+        <span id="and-icone" class="ponto"></span>
+        <strong id="and-titulo">—</strong>
+        <div id="and-sub" class="sub"></div>
+        <button id="btn-pausa" class="secundario" hidden>Pausar</button>
+      </div>
+    </section>
+
+    <!-- opções -->
+    <details class="mais">
+      <summary>Configurações e diagnóstico</summary>
+      <div class="mais-corpo">
+        <div class="opcao">
+          <label for="modelo">Modelo de transcrição</label>
+          <select id="modelo"></select>
+          <small>Vale para os próximos áudios.</small>
+        </div>
+        <div class="opcao">
+          <label>IA do resumo</label>
+          <div id="cfg-ia" class="valor">—</div>
+        </div>
+        <div class="opcao" id="op-titulos" hidden>
+          <label>Resumos antigos sem título</label>
+          <button id="btn-titulos" class="secundario">Gerar títulos</button>
+          <small id="msg-titulos"></small>
+        </div>
+        <dl id="diag"></dl>
+      </div>
+    </details>
+   </aside>
+
+    <!-- resultados -->
+    <section class="resultados">
+      <div class="res-topo">
+        <h2>Ligações</h2>
+        <div class="filtros">
+          <button class="filtro ativo" data-filtro="abertas">A registrar <b id="n-abertas"></b></button>
+          <button class="filtro" data-filtro="feitas">Feitas <b id="n-feitas"></b></button>
+          <button class="filtro" data-filtro="todas">Todas <b id="n-todas"></b></button>
+        </div>
+      </div>
+      <ul id="lista" class="lista"></ul>
+      <div id="vazio" class="vazio" hidden></div>
+      <p id="aviso-retencao" class="dica" hidden></p>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <dialog id="janela">
+    <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+    <div id="janela-corpo"></div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

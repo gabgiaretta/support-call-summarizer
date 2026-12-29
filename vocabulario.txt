@@ -1,0 +1,6 @@
+# Termos que aparecem nas ligações do seu suporte (nomes de módulos, telas,
+# siglas, programas). Ajudam a transcrição a acertar as palavras técnicas.
+# Uma ou mais linhas; linhas começando com # são ignoradas.
+Ligação de suporte técnico de software com um cliente.
+Termos comuns: nota fiscal, NF-e, NFC-e, XML, SEFAZ, rejeição, SPED, CST, PIS, Cofins,
+ICMS, CFOP, NCM, cadastro de produto, relatório, pedido, faturamento, acesso remoto.
